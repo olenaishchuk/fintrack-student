@@ -4,7 +4,8 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 import { DeleteTransactionDialog } from "@/components/delete-transaction-dialog";
-import { RouteError, RouteNotFound } from "@/components/route-states";
+import { EditTransactionDialog } from "@/components/edit-transaction-dialog";
+import { RouteError, RouteLoading, RouteNotFound } from "@/components/route-states";
 import { TransactionList } from "@/components/transaction-list";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -91,6 +92,9 @@ export const Route = createFileRoute("/_authenticated/transactions/")({
     ],
   }),
   component: TransactionsPage,
+  pendingComponent: RouteLoading,
+  pendingMs: 150,
+  pendingMinMs: 300,
   errorComponent: RouteError,
   notFoundComponent: RouteNotFound,
 });
@@ -109,6 +113,7 @@ function TransactionsPage() {
   // The box keeps its own text so typing stays smooth while the address bar follows.
   const [queryText, setQueryText] = useState(filters.query);
   const [toDelete, setToDelete] = useState<Transaction | null>(null);
+  const [toEdit, setToEdit] = useState<Transaction | null>(null);
 
   const categoryOptions = categoriesForFilter(filters.type);
   const visible = filterTransactions(transactions, filters);
@@ -230,7 +235,7 @@ function TransactionsPage() {
       ) : (
         <>
           <div className="md:hidden">
-            <TransactionList transactions={visible} onDelete={setToDelete} />
+            <TransactionList transactions={visible} onDelete={setToDelete} onEdit={setToEdit} />
           </div>
 
           {visible.length === 0 ? (
@@ -256,12 +261,19 @@ function TransactionsPage() {
                   {visible.map((t) => {
                     const income = t.type === "income";
                     return (
-                      <TableRow key={t.id}>
+                      <TableRow key={t.id} className="cursor-pointer" onClick={() => setToEdit(t)}>
                         <TableCell className="pl-5 whitespace-nowrap text-muted-foreground">
                           {formatDate(t.date)}
                         </TableCell>
-                        <TableCell className="max-w-64 truncate font-medium">
-                          {t.description || "—"}
+                        <TableCell className="max-w-64 font-medium">
+                          {/* The click bubbles to the row; the button serves keyboard users. */}
+                          <button
+                            type="button"
+                            aria-label={`Редагувати: ${t.description || t.category}`}
+                            className="block max-w-full truncate text-left"
+                          >
+                            {t.description || "—"}
+                          </button>
                         </TableCell>
                         <TableCell>{t.category}</TableCell>
                         <TableCell>
@@ -289,7 +301,10 @@ function TransactionsPage() {
                             size="icon"
                             className="size-8 text-muted-foreground hover:text-destructive"
                             aria-label="Видалити транзакцію"
-                            onClick={() => setToDelete(t)}
+                            onClick={(event) => {
+                              event.stopPropagation();
+                              setToDelete(t);
+                            }}
                           >
                             <Trash2 className="size-4" />
                           </Button>
@@ -303,6 +318,8 @@ function TransactionsPage() {
           )}
         </>
       )}
+
+      <EditTransactionDialog transaction={toEdit} onClose={() => setToEdit(null)} />
 
       <DeleteTransactionDialog
         transaction={toDelete}

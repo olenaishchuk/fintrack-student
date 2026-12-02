@@ -8,9 +8,12 @@ import { cn } from "@/lib/utils";
 export function TransactionList({
   transactions,
   onDelete,
+  onEdit,
 }: {
   transactions: Transaction[];
   onDelete?: (transaction: Transaction) => void;
+  /** Makes each row clickable to edit it. */
+  onEdit?: (transaction: Transaction) => void;
 }) {
   if (transactions.length === 0) {
     return (
@@ -27,8 +30,10 @@ export function TransactionList({
         return (
           <li
             key={t.id}
+            onClick={onEdit ? () => onEdit(t) : undefined}
             className={cn(
               "grid items-center gap-3 px-4 py-3.5 sm:gap-4 sm:px-5",
+              onEdit && "cursor-pointer transition-colors hover:bg-secondary/50",
               onDelete
                 ? "grid-cols-[auto_minmax(0,1fr)_auto_auto]"
                 : "grid-cols-[auto_minmax(0,1fr)_auto]",
@@ -43,7 +48,18 @@ export function TransactionList({
               {income ? <ArrowDownLeft className="size-4" /> : <ArrowUpRight className="size-4" />}
             </span>
             <div className="min-w-0">
-              <p className="truncate text-sm font-medium">{t.description || t.category}</p>
+              {onEdit ? (
+                // The click bubbles to the row; the button gives keyboard users the same action.
+                <button
+                  type="button"
+                  aria-label={`Редагувати: ${t.description || t.category}`}
+                  className="block max-w-full truncate text-left text-sm font-medium"
+                >
+                  {t.description || t.category}
+                </button>
+              ) : (
+                <p className="truncate text-sm font-medium">{t.description || t.category}</p>
+              )}
               <p className="truncate text-xs text-muted-foreground">
                 {t.category} · {formatDate(t.date)}
               </p>
@@ -63,7 +79,10 @@ export function TransactionList({
                 size="icon"
                 className="-mr-2 size-8 shrink-0 text-muted-foreground hover:text-destructive"
                 aria-label="Видалити транзакцію"
-                onClick={() => onDelete(t)}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  onDelete(t);
+                }}
               >
                 <Trash2 className="size-4" />
               </Button>

@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useState } from "react";
 
 import { ExpenseChart } from "@/components/expense-chart";
-import { RouteError, RouteNotFound } from "@/components/route-states";
+import { RouteError, RouteLoading, RouteNotFound } from "@/components/route-states";
 import { TransactionList } from "@/components/transaction-list";
 import { Button } from "@/components/ui/button";
 import {
@@ -38,6 +38,9 @@ export const Route = createFileRoute("/_authenticated/")({
     ],
   }),
   component: Dashboard,
+  pendingComponent: RouteLoading,
+  pendingMs: 150,
+  pendingMinMs: 300,
   errorComponent: RouteError,
   notFoundComponent: RouteNotFound,
 });
