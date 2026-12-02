@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Transactions live in the in-memory React store `src/lib/transactions-store.tsx`, seeded from `src/lib/mock-transactions.ts`. Why: the app runs on test data until a backend is added; swap the store, not the screens.
+- All money math and date/money formatting goes through pure helpers in `src/lib/finance.ts` (tested in `src/test/finance.test.ts`); format by hand, not with Intl. Why: server and browser must render identical text.
+- The app is dark by default (`class="dark"` on `<html>`), UI copy is Ukrainian, amounts are in UAH. Why: user's brief.
