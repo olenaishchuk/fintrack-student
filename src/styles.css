@@ -41,6 +41,8 @@
   --font-display: "Inter", "Manrope", ui-sans-serif, sans-serif;
   --color-income: var(--income);
   --color-expense: var(--expense);
+  --color-card-gradient-from: var(--card-gradient-from);
+  --color-card-gradient-to: var(--card-gradient-to);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -80,6 +82,8 @@
   --radius: 0.875rem;
   --income: oklch(0.696 0.17 162.48);
   --expense: oklch(0.64 0.2 24);
+  --card-gradient-from: oklch(0.95 0.05 162);
+  --card-gradient-to: oklch(0.96 0.004 165);
   --background: oklch(1 0 0);
   --foreground: oklch(0.129 0.042 264.695);
   --card: oklch(1 0 0);
@@ -137,6 +141,8 @@
   --ring: oklch(0.696 0.17 162.48);
   --income: oklch(0.696 0.17 162.48);
   --expense: oklch(0.71 0.18 22);
+  --card-gradient-from: oklch(0.3 0.07 162);
+  --card-gradient-to: oklch(0.22 0.006 165);
   --chart-1: oklch(0.696 0.17 162.48);
   --chart-2: oklch(0.8 0.13 230);
   --chart-3: oklch(0.71 0.18 22);

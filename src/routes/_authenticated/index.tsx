@@ -121,7 +121,10 @@ function Dashboard() {
         </div>
       </section>
 
-      <section className="rounded-2xl border border-border bg-card p-5 sm:p-6">
+      <section
+        className="rounded-2xl border border-border bg-linear-to-br from-card-gradient-from to-card-gradient-to p-5 sm:p-6"
+        data-testid="card-chart"
+      >
         <h2 className="font-display text-base font-semibold">Витрати за категоріями</h2>
         <p className="mt-1 text-sm text-muted-foreground">{formatMonth(month)}</p>
         <div className="mt-6">
