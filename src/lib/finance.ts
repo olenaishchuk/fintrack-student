@@ -125,3 +125,33 @@ export function getExpensesByCategory(
 export function sortByDateDesc(transactions: readonly Transaction[]): Transaction[] {
   return [...transactions].sort((a, b) => b.date.localeCompare(a.date));
 }
+
+export type TypeFilter = "all" | TransactionType;
+
+export interface TransactionFilters {
+  type: TypeFilter;
+  /** Empty string means every category. */
+  category: string;
+  /** Text looked up in the description; empty string means no search. */
+  query: string;
+}
+
+/** Categories offered by the category filter for the chosen type. */
+export function categoriesForFilter(type: TypeFilter): string[] {
+  if (type !== "all") return [...CATEGORIES[type]];
+  return [...new Set([...CATEGORIES.expense, ...CATEGORIES.income])];
+}
+
+/** Keeps the transactions that match the type, the category and the description search at once. */
+export function filterTransactions(
+  transactions: readonly Transaction[],
+  filters: TransactionFilters,
+): Transaction[] {
+  const query = filters.query.trim().toLowerCase();
+  return transactions.filter(
+    (t) =>
+      (filters.type === "all" || t.type === filters.type) &&
+      (filters.category === "" || t.category === filters.category) &&
+      (query === "" || t.description.toLowerCase().includes(query)),
+  );
+}

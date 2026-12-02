@@ -1,9 +1,13 @@
-import { Link, useRouterState } from "@tanstack/react-router";
-import { LayoutDashboard, ListOrdered, Settings } from "lucide-react";
+import { useQueryClient } from "@tanstack/react-query";
+import { getRouteApi, Link, useNavigate, useRouterState } from "@tanstack/react-router";
+import { LayoutDashboard, ListOrdered, LogOut, Settings } from "lucide-react";
+
+import { LogoMark, LogoText } from "@/components/logo";
 
 import {
   Sidebar,
   SidebarContent,
+  SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
   SidebarHeader,
@@ -12,6 +16,9 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar";
+import { supabase } from "@/integrations/supabase/client";
+
+const authRoute = getRouteApi("/_authenticated");
 
 const items = [
   { title: "Dashboard", to: "/", icon: LayoutDashboard },
@@ -21,10 +28,21 @@ const items = [
 
 export function AppSidebar() {
   const { setOpenMobile } = useSidebar();
+  const { user } = authRoute.useRouteContext();
+  const queryClient = useQueryClient();
+  const navigate = useNavigate();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
 
   const isActive = (to: string) =>
     to === "/" ? pathname === "/" : pathname === to || pathname.startsWith(`${to}/`);
+
+  async function handleSignOut() {
+    setOpenMobile(false);
+    await queryClient.cancelQueries();
+    queryClient.clear();
+    await supabase.auth.signOut();
+    void navigate({ to: "/auth", replace: true });
+  }
 
   return (
     <Sidebar collapsible="icon">
@@ -33,19 +51,8 @@ export function AppSidebar() {
           <SidebarMenuItem>
             <SidebarMenuButton asChild size="lg" tooltip="FinTrack Student">
               <Link to="/" onClick={() => setOpenMobile(false)}>
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-                  <svg viewBox="0 0 24 24" className="size-5" fill="none" aria-hidden="true">
-                    <path
-                      d="M4 18v-4M9.5 18V6M15 18v-8M20.5 18v-3"
-                      stroke="currentColor"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                </span>
-                <span className="truncate font-display text-sm font-semibold tracking-tight">
-                  FinTrack <span className="text-muted-foreground">Student</span>
-                </span>
+                <LogoMark />
+                <LogoText />
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
@@ -71,6 +78,22 @@ export function AppSidebar() {
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
+      <SidebarFooter>
+        <p
+          className="truncate px-2 text-xs text-muted-foreground group-data-[collapsible=icon]:hidden"
+          data-testid="account-email"
+        >
+          {user.email}
+        </p>
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton tooltip="Вийти" onClick={() => void handleSignOut()}>
+              <LogOut />
+              <span>Вийти</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarFooter>
     </Sidebar>
   );
 }

@@ -31,7 +31,9 @@ use the editor.
 
 ## Project rules
 
-- Transactions live in the in-memory React store `src/lib/transactions-store.tsx`, seeded from `src/lib/mock-transactions.ts`. Why: the app runs on test data until a backend is added; swap the store, not the screens.
+- Transactions live in the Lovable Cloud table `public.transactions` (row-level security by `user_id`, which the database fills from the signed-in user); all reads and writes go through `src/lib/transactions-queries.ts` (TanStack Query + browser client). Why: one data layer; screens never query the backend directly.
+- Signed-in pages live under `src/routes/_authenticated/` (client-only gate in `route.tsx`, which also renders the app shell); `/auth` (sign-in) and `/signup` are the only public pages. Why: the session is in the browser, so the gate cannot run on the server.
+- List filters on the transactions page live in the URL search (`type`, `category`, `q`) and are applied by `filterTransactions` in `src/lib/finance.ts`. Why: shareable, reload-safe filters with tested logic.
 - All money math and date/money formatting goes through pure helpers in `src/lib/finance.ts` (tested in `src/test/finance.test.ts`); format by hand, not with Intl. Why: server and browser must render identical text.
 - The app is dark by default (`class="dark"` on `<html>`), UI copy is Ukrainian, amounts are in UAH. Why: user's brief.
 - Navigation items live in `src/components/app-sidebar.tsx` (shadcn sidebar, `collapsible="icon"`); the trigger sits in the header in `app-shell.tsx`. Why: one nav for desktop and the mobile sheet.

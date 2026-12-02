@@ -1,9 +1,17 @@
-import { ArrowDownLeft, ArrowUpRight } from "lucide-react";
+import { ArrowDownLeft, ArrowUpRight, Trash2 } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
 
 import { formatDate, formatMoney, type Transaction } from "@/lib/finance";
 import { cn } from "@/lib/utils";
 
-export function TransactionList({ transactions }: { transactions: Transaction[] }) {
+export function TransactionList({
+  transactions,
+  onDelete,
+}: {
+  transactions: Transaction[];
+  onDelete?: (transaction: Transaction) => void;
+}) {
   if (transactions.length === 0) {
     return (
       <p className="rounded-2xl border border-dashed border-border px-6 py-12 text-center text-sm text-muted-foreground">
@@ -19,7 +27,12 @@ export function TransactionList({ transactions }: { transactions: Transaction[] 
         return (
           <li
             key={t.id}
-            className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-4 py-3.5 sm:gap-4 sm:px-5"
+            className={cn(
+              "grid items-center gap-3 px-4 py-3.5 sm:gap-4 sm:px-5",
+              onDelete
+                ? "grid-cols-[auto_minmax(0,1fr)_auto_auto]"
+                : "grid-cols-[auto_minmax(0,1fr)_auto]",
+            )}
           >
             <span
               className={cn(
@@ -44,6 +57,17 @@ export function TransactionList({ transactions }: { transactions: Transaction[] 
               {income ? "+" : "−"}
               {formatMoney(t.amount)}
             </p>
+            {onDelete && (
+              <Button
+                variant="ghost"
+                size="icon"
+                className="-mr-2 size-8 shrink-0 text-muted-foreground hover:text-destructive"
+                aria-label="Видалити транзакцію"
+                onClick={() => onDelete(t)}
+              >
+                <Trash2 className="size-4" />
+              </Button>
+            )}
           </li>
         );
       })}

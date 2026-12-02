@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useState } from "react";
 
 import { ExpenseChart } from "@/components/expense-chart";
+import { RouteError, RouteNotFound } from "@/components/route-states";
 import { TransactionList } from "@/components/transaction-list";
 import { Button } from "@/components/ui/button";
 import {
@@ -14,9 +15,12 @@ import {
   shiftMonth,
   sortByDateDesc,
 } from "@/lib/finance";
-import { useTransactions } from "@/lib/transactions-store";
+import { transactionsQueryOptions, useTransactions } from "@/lib/transactions-queries";
 
-export const Route = createFileRoute("/")({
+export const Route = createFileRoute("/_authenticated/")({
+  loader: async ({ context }) => {
+    await context.queryClient.ensureQueryData(transactionsQueryOptions());
+  },
   head: () => ({
     meta: [
       { title: "Огляд — FinTrack Student" },
@@ -34,12 +38,19 @@ export const Route = createFileRoute("/")({
     ],
   }),
   component: Dashboard,
+  errorComponent: RouteError,
+  notFoundComponent: RouteNotFound,
 });
 
+function thisMonth(): string {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+}
+
 function Dashboard() {
-  const { transactions } = useTransactions();
+  const transactions = useTransactions();
   const [pickedMonth, setPickedMonth] = useState<string>();
-  const month = pickedMonth ?? latestMonth(transactions) ?? "2026-12";
+  const month = pickedMonth ?? latestMonth(transactions) ?? thisMonth();
 
   const overall = getTotals(transactions);
   const monthly = getTotals(transactions, month);
@@ -51,7 +62,9 @@ function Dashboard() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
           <p className="text-sm text-muted-foreground">Привіт! Ось твої фінанси</p>
-          <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight sm:text-3xl">Огляд</h1>
+          <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+            Огляд
+          </h1>
         </div>
         <div className="flex items-center gap-1 rounded-full border border-border bg-card p-1">
           <Button

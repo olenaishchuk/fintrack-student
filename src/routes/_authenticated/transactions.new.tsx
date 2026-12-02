@@ -15,10 +15,10 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { CATEGORIES, TYPE_LABELS, type TransactionType } from "@/lib/finance";
-import { useTransactions } from "@/lib/transactions-store";
+import { useAddTransaction } from "@/lib/transactions-queries";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/transactions/new")({
+export const Route = createFileRoute("/_authenticated/transactions/new")({
   head: () => ({
     meta: [
       { title: "Нова транзакція — FinTrack Student" },
@@ -54,7 +54,7 @@ function todayIso(): string {
 }
 
 function NewTransactionPage() {
-  const { addTransaction } = useTransactions();
+  const addTransaction = useAddTransaction();
   const navigate = useNavigate();
 
   const [type, setType] = useState<TransactionType>("expense");
@@ -96,9 +96,16 @@ function NewTransactionPage() {
       return;
     }
 
-    addTransaction({ ...parsed.data, type });
-    toast.success("Транзакцію додано");
-    void navigate({ to: "/transactions" });
+    addTransaction.mutate(
+      { ...parsed.data, type },
+      {
+        onSuccess: () => {
+          toast.success("Транзакцію додано");
+          void navigate({ to: "/transactions" });
+        },
+        onError: () => toast.error("Не вдалося зберегти транзакцію. Спробуй ще раз."),
+      },
+    );
   }
 
   return (
@@ -207,8 +214,8 @@ function NewTransactionPage() {
           <Button asChild variant="ghost">
             <Link to="/transactions">Скасувати</Link>
           </Button>
-          <Button type="submit" className="font-semibold">
-            Зберегти
+          <Button type="submit" className="font-semibold" disabled={addTransaction.isPending}>
+            {addTransaction.isPending ? "Зберігаємо…" : "Зберегти"}
           </Button>
         </div>
       </form>
