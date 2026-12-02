@@ -1,6 +1,3 @@
 # Roadmap
 
-- [ ] Lovable Cloud: transactions table with per-user access, email/password sign-in (Вхід, Реєстрація, Вийти), redirect signed-out visitors
-- [ ] Real data instead of mock data
-- [ ] Filters above the transactions list (type, category, search, reset)
-- [ ] Delete a transaction with confirmation
+- [ ] Check the signed-in screens in the browser (filters, delete with confirmation, sign-out, saving a transaction) — waits on a signed-in account; the test-user check was declined
