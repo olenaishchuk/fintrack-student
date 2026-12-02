@@ -51,7 +51,7 @@ function Dashboard() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
           <p className="text-sm text-muted-foreground">Привіт! Ось твої фінанси</p>
-          <h1 className="mt-1 font-display text-2xl font-bold tracking-tight sm:text-3xl">Огляд</h1>
+          <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight sm:text-3xl">Огляд</h1>
         </div>
         <div className="flex items-center gap-1 rounded-full border border-border bg-card p-1">
           <Button
@@ -84,21 +84,21 @@ function Dashboard() {
           data-testid="card-balance"
         >
           <p className="text-sm font-medium opacity-80">Загальний баланс</p>
-          <p className="mt-3 font-display text-2xl font-bold tracking-tight tabular-nums">
+          <p className="mt-3 font-display text-2xl font-semibold tracking-tight tabular-nums">
             {formatMoney(overall.balance)}
           </p>
           <p className="mt-2 text-xs opacity-70">За весь час</p>
         </div>
         <div className="rounded-2xl border border-border bg-card p-5" data-testid="card-income">
           <p className="text-sm font-medium text-muted-foreground">Доходи за місяць</p>
-          <p className="mt-3 font-display text-2xl font-bold tracking-tight text-income tabular-nums">
+          <p className="mt-3 font-display text-2xl font-semibold tracking-tight text-income tabular-nums">
             {formatMoney(monthly.income)}
           </p>
           <p className="mt-2 text-xs text-muted-foreground">{formatMonth(month)}</p>
         </div>
         <div className="rounded-2xl border border-border bg-card p-5" data-testid="card-expense">
           <p className="text-sm font-medium text-muted-foreground">Витрати за місяць</p>
-          <p className="mt-3 font-display text-2xl font-bold tracking-tight text-expense tabular-nums">
+          <p className="mt-3 font-display text-2xl font-semibold tracking-tight text-expense tabular-nums">
             {formatMoney(monthly.expense)}
           </p>
           <p className="mt-2 text-xs text-muted-foreground">{formatMonth(month)}</p>
@@ -106,7 +106,7 @@ function Dashboard() {
       </section>
 
       <section className="rounded-2xl border border-border bg-card p-5 sm:p-6">
-        <h2 className="font-display text-base font-medium">Витрати за категоріями</h2>
+        <h2 className="font-display text-base font-semibold">Витрати за категоріями</h2>
         <p className="mt-1 text-sm text-muted-foreground">{formatMonth(month)}</p>
         <div className="mt-6">
           <ExpenseChart data={byCategory} />
@@ -115,7 +115,7 @@ function Dashboard() {
 
       <section className="space-y-4">
         <div className="flex items-center justify-between gap-4">
-          <h2 className="font-display text-base font-medium">Останні транзакції</h2>
+          <h2 className="font-display text-base font-semibold">Останні транзакції</h2>
           <Link to="/transactions" className="text-sm font-medium text-primary hover:underline">
             Усі транзакції
           </Link>

@@ -9,7 +9,7 @@ import {
 import { formatMoney } from "@/lib/finance";
 
 const chartConfig = {
-  amount: { label: "Витрати", color: "var(--primary)" },
+  amount: { label: "Витрати", color: "var(--expense)" },
 } satisfies ChartConfig;
 
 export function ExpenseChart({ data }: { data: { category: string; amount: number }[] }) {

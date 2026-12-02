@@ -104,7 +104,7 @@ function NewTransactionPage() {
   return (
     <div className="mx-auto max-w-lg space-y-6">
       <div>
-        <h1 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
+        <h1 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
           Нова транзакція
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">Запиши дохід або витрату.</p>
@@ -156,7 +156,7 @@ function NewTransactionPage() {
             value={amount}
             onChange={(e) => setAmount(e.target.value)}
             aria-invalid={errors.amount !== undefined}
-            className="h-12 font-display text-lg"
+            className="h-12 font-display text-lg font-semibold"
           />
           {errors.amount && <p className="text-sm text-destructive">{errors.amount}</p>}
         </div>

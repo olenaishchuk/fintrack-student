@@ -34,3 +34,5 @@ use the editor.
 - Transactions live in the in-memory React store `src/lib/transactions-store.tsx`, seeded from `src/lib/mock-transactions.ts`. Why: the app runs on test data until a backend is added; swap the store, not the screens.
 - All money math and date/money formatting goes through pure helpers in `src/lib/finance.ts` (tested in `src/test/finance.test.ts`); format by hand, not with Intl. Why: server and browser must render identical text.
 - The app is dark by default (`class="dark"` on `<html>`), UI copy is Ukrainian, amounts are in UAH. Why: user's brief.
+- Navigation items live in `src/components/app-sidebar.tsx` (shadcn sidebar, `collapsible="icon"`); the trigger sits in the header in `app-shell.tsx`. Why: one nav for desktop and the mobile sheet.
+- Income, expense and accent colors are the `--income`, `--expense` and `--primary` tokens in `src/styles.css`; headings use `font-display` at weight 600. Why: user's palette and type choices change in one place.
